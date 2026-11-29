@@ -391,6 +391,21 @@
   </div>
 
   <script>
+    if ('audioSession' in navigator) {
+  navigator.audioSession.type = 'playback';
+}
+
+function startBgMusic() {
+  const music = document.getElementById('bgMusic');
+  if (!music) return;
+  music.volume = 0.35;
+  music.play().catch(() => {});
+}
+
+document.addEventListener('touchstart', startBgMusic, { once: true });
+document.addEventListener('click', startBgMusic, { once: true });
+
+
     // =========================================================
     // 1. VERIFIED IN-MOVIE QUESTION BANK (34 QUESTIONS)
     // =========================================================
