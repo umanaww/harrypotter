@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Т.Р.И.Т.О.Н. по Киносаге «Гарри Поттер» — Мега-тест для дотошных фанатов</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #f5d77f;
+      --bg-deep: #090b12;
+      --bg-card: #121624;
+      --bg-elevated: #1a2033;
+      --parchment: #f4ebd9;
+      --house-accent: #d4af37;
+      --house-glow: rgba(212, 175, 55, 0.28);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-deep);
+      color: #e9e4d8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-wizarding {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .magic-bg {
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(116, 0, 1, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 20%, rgba(14, 26, 64, 0.35) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 95%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+        #090b12;
+    }
+
+    .star-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ornate-border {
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.08) inset,
+        0 20px 50px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+      background-color: rgba(212, 175, 55, 0.09);
+      box-shadow: 0 6px 20px -8px rgba(212, 175, 55, 0.35);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .shimmer-text {
+      background: linear-gradient(120deg, #c9a227 0%, #f7e39c 45%, #d4af37 70%, #b8891e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0d101b; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.55); }
+  </style>
+</head>
+<body class="magic-bg antialiased selection:bg-amber-500/30 selection:text-amber-100">
+  <canvas id="starCanvas" class="star-canvas"></canvas>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-10">
+    <!-- Top Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-500/20">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-400/40 flex items-center justify-center shrink-0 float-slow">
+          <svg viewBox="0 0 64 64" class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="32,8 56,52 8,52" />
+            <circle cx="32" cy="38" r="11" />
+            <line x1="32" y1="8" x2="32" y2="52" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-wizarding text-lg sm:text-xl font-bold tracking-wider shimmer-text leading-tight">
+            КИНО-Т.Р.И.Т.О.Н.
+          </h1>
+          <p class="text-xs text-amber-200/65">Только 8 фильмов • Без закадровых фактов и книг</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="navQuizBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-500/30 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition">
+          Тест
+        </button>
+        <button id="navArchiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-amber-500/40 hover:text-amber-200 transition">
+          Шпаргалка (40 фактов)
+        </button>
+        <button id="muteBtn" type="button" title="Звук заклинаний" class="p-1.5 rounded-lg border border-slate-700 bg-slate-900/70 text-amber-300/80 hover:border-amber-500/40 hover:text-amber-200 transition" aria-label="Переключить звук">
+          <span id="muteIcon" class="text-sm leading-none">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: START SCREEN -->
+    <section id="viewStart" class="space-y-6">
+      <div class="rounded-2xl bg-[#121624]/95 ornate-border p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/60 border border-rose-500/30 text-rose-200 text-xs font-medium mb-4">
+          <span>⚡</span>
+          <span>Уровень: для дотошных фанатов и подготовки к квизу</span>
+        </div>
+
+        <h2 class="font-wizarding text-2xl sm:text-3xl font-bold text-amber-100 leading-snug mb-3">
+          Насколько внимательно вы смотрели все 8 фильмов о Гарри Поттере?
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+          Никаких вопросов про актёров, съёмки и бюджеты — только то, что реально происходит <strong class="text-amber-200">внутри самих 8 фильмов</strong>: точные реплики, детали в кадре, заклинания, числа и ловушки, где киноверсия отличается от книг.
+        </p>
+
+        <!-- House Selector -->
+        <div class="mb-6">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/80 mb-2.5">
+            1. Выберите факультет для зачёта баллов
+          </label>
+          <div id="houseGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="mb-6">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-amber-300/80 mb-2.5">
+            2. Режим испытания
+          </label>
+          <div id="modeGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Film filter & Timer -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 p-4 rounded-xl bg-slate-950/60 border border-slate-800/90">
+          <div>
+            <label for="filmFilterSelect" class="block text-xs font-medium text-slate-300 mb-1.5">
+              Фильтр по фильму (для тренировки)
+            </label>
+            <select id="filmFilterSelect" class="w-full rounded-lg bg-[#181d2f] border border-amber-500/30 text-sm text-amber-100 px-3 py-2 focus:outline-none focus:border-amber-400">
+              <option value="all">Все 8 фильмов</option>
+              <option value="1">1. Философский камень (2001)</option>
+              <option value="2">2. Тайная комната (2002)</option>
+              <option value="3">3. Узник Азкабана (2004)</option>
+              <option value="4">4. Кубок огня (2005)</option>
+              <option value="5">5. Орден Феникса (2007)</option>
+              <option value="6">6. Принц-полукровка (2009)</option>
+              <option value="7">7. Дары Смерти: Часть 1 (2010)</option>
+              <option value="8">8. Дары Смерти: Часть 2 (2011)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col justify-between">
+            <span class="block text-xs font-medium text-slate-300 mb-1.5">
+              Таймер как на паб-квизе
+            </span>
+            <button id="timerToggleBtn" type="button" class="flex items-center justify-between w-full rounded-lg bg-[#181d2f] border border-amber-500/30 px-3 py-2 text-sm text-amber-100 hover:border-amber-400 transition">
+              <span id="timerToggleLabel">Без таймера (режим учёбы)</span>
+              <span id="timerBadge" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">ВЫКЛ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Start CTA -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div class="text-xs text-slate-400 space-y-1">
+            <div>🧪 В вашем распоряжении <strong class="text-amber-300">2 зелья «Феликс Фелицис» (50/50)</strong></div>
+            <div>⌨️ Горячие клавиши: <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">1–4</kbd> ответ, <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-200">Enter</kbd> далее</div>
+          </div>
+          <button id="startQuizBtn" type="button" class="font-wizarding px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 text-slate-950 font-bold text-base tracking-wide shadow-lg shadow-amber-500/20 hover:brightness-110 active:scale-[0.99] transition">
+            Lumos! Начать тест
+          </button>
+        </div>
+      </div>
+
+      <!-- Best record banner -->
+      <div id="bestRecordBox" class="hidden rounded-xl bg-[#121624]/80 border border-amber-500/20 px-4 py-3 flex items-center justify-between text-xs text-slate-300">
+        <span>🏆 Ваш лучший результат в «Полном марафоне»: <strong id="bestRecordText" class="text-amber-300"></strong></span>
+        <button id="clearRecordBtn" type="button" class="text-slate-500 hover:text-slate-300 underline">Сбросить</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ SCREEN -->
+    <section id="viewQuiz" class="hidden space-y-4">
+      <div class="rounded-xl bg-[#121624]/95 ornate-border p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="qProgressText" class="text-xs sm:text-sm font-semibold text-amber-200">Вопрос 1 из 34</span>
+            <span id="qFilmBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-400/30 text-indigo-200">Фильм 1</span>
+            <span id="qDiffBadge" class="text-xs px-2.5 py-0.5 rounded-full font-medium">Ультрасложный</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="qStreakBadge" class="text-xs text-amber-300/90 font-medium hidden">🔥 Серия: 0</span>
+            <span id="qScoreText" class="text-xs sm:text-sm font-semibold text-emerald-300">Очки: 0</span>
+          </div>
+        </div>
+
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="qProgressBar" class="h-full bg-gradient-to-r from-amber-600 to-yellow-300 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="timerContainer" class="hidden mt-2.5 flex items-center gap-2.5">
+          <span class="text-xs text-amber-300 font-mono w-8" id="timerSeconds">30с</span>
+          <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="timerBar" class="h-full bg-emerald-400 transition-all duration-200" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="rounded-2xl bg-[#121624]/95 ornate-border p-5 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <h3 id="qText" class="text-lg sm:text-xl font-semibold text-amber-50 leading-snug">
+            Текст вопроса
+          </h3>
+          <button id="felixBtn" type="button" title="Убрать 2 неверных варианта" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-400/40 text-amber-200 text-xs font-medium hover:bg-amber-500/20 disabled:opacity-35 disabled:cursor-not-allowed transition">
+            <span>🧪 50/50</span>
+            <span id="felixCount" class="px-1.5 py-0.2 rounded bg-amber-500/25 text-amber-100">2</span>
+          </button>
+        </div>
+
+        <div id="optionsContainer" class="space-y-2.5"></div>
+
+        <!-- Feedback / Explanation Box -->
+        <div id="feedbackBox" class="hidden mt-5 rounded-xl p-4 border text-sm leading-relaxed">
+          <div class="flex items-center gap-2 font-semibold mb-1.5" id="feedbackTitle"></div>
+          <div id="wrongRoastBanner" class="hidden mb-2.5 px-3 py-2 rounded-lg bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs sm:text-sm font-medium"></div>
+          <p id="feedbackText" class="text-slate-200"></p>
+          <div id="bookTrapTag" class="hidden mt-2.5 inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md bg-amber-950/70 border border-amber-500/30 text-amber-200">
+            <span>🎬</span>
+            <span id="bookTrapText"></span>
+          </div>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-3">
+          <button id="quitQuizBtn" type="button" class="text-xs text-slate-400 hover:text-slate-200 underline">
+            Выйти в меню
+          </button>
+          <button id="nextQuestionBtn" type="button" class="hidden font-wizarding px-6 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm hover:bg-amber-400 transition">
+            Следующий вопрос →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS SCREEN -->
+    <section id="viewResults" class="hidden space-y-6">
+      <div class="rounded-2xl bg-[#121624]/95 ornate-border p-6 sm:p-8 text-center">
+        <div id="resultHouseBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-semibold mb-4"></div>
+        <h2 id="resultRankTitle" class="font-wizarding text-2xl sm:text-3xl font-bold shimmer-text mb-3">
+          Результат
+        </h2>
+        <div class="max-w-xl mx-auto mb-6 rounded-xl bg-slate-950/75 border border-amber-500/25 px-4 py-3.5">
+          <div class="text-[11px] uppercase tracking-wider text-amber-300/75 font-semibold mb-1">Вердикт Распределяющей шляпы</div>
+          <p id="resultRankDesc" class="text-sm sm:text-base text-amber-50 leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-lg mx-auto mb-6">
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+            <div id="resScoreBig" class="font-wizarding text-2xl sm:text-3xl font-bold text-amber-300">0/0</div>
+            <div class="text-xs text-slate-400 mt-0.5">Верных ответов</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+            <div id="resPercent" class="font-wizarding text-2xl sm:text-3xl font-bold text-emerald-300">0%</div>
+            <div class="text-xs text-slate-400 mt-0.5">Точность</div>
+          </div>
+          <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3">
+            <div id="resMaxStreak" class="font-wizarding text-2xl sm:text-3xl font-bold text-sky-300">0</div>
+            <div class="text-xs text-slate-400 mt-0.5">Макс. серия</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-6 text-left">
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-3.5">
+            <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Уровень «Сложный»</span>
+              <span id="resHardStat" class="font-semibold text-amber-200">0 / 0</span>
+            </div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="resHardBar" class="h-full bg-amber-400" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-3.5">
+            <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Уровень «Ультрасложный»</span>
+              <span id="resUltraStat" class="font-semibold text-rose-300">0 / 0</span>
+            </div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="resUltraBar" class="h-full bg-rose-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-left max-w-2xl mx-auto mb-6">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-300/80 mb-2.5">
+            Статистика по фильмам (что пересмотреть перед квизом)
+          </h4>
+          <div id="filmBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="retryQuizBtn" type="button" class="font-wizarding px-6 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm hover:bg-amber-400 transition">
+            Пройти ещё раз
+          </button>
+          <button id="backToMenuBtn" type="button" class="px-5 py-2.5 rounded-xl border border-amber-500/35 bg-slate-900 text-amber-200 text-sm font-medium hover:bg-slate-800 transition">
+            В главное меню
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-[#121624]/95 ornate-border p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="font-wizarding text-lg font-bold text-amber-100">Разбор ответов</h3>
+          <div class="flex items-center gap-2">
+            <button id="filterAllReviewBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-amber-500/20 border border-amber-400/50 text-amber-200">
+              Все
+            </button>
+            <button id="filterWrongReviewBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700 text-slate-300 hover:border-rose-400/40">
+              Только ошибки
+            </button>
+          </div>
+        </div>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STUDY ARCHIVE -->
+    <section id="viewArchive" class="hidden space-y-5">
+      <div class="rounded-2xl bg-[#121624]/95 ornate-border p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-wizarding text-xl sm:text-2xl font-bold text-amber-100">
+              Шпаргалка квизёра: 40 кинофактов
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Повторите сложные детали перед квизом. Ответы можно скрывать для самопроверки.
+            </p>
+          </div>
+          <button id="toggleAllAnswersBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-amber-500/35 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 transition">
+            Показать все ответы
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <input id="archiveSearch" type="text" placeholder="Поиск по фактам..." class="rounded-lg bg-[#181d2f] border border-slate-700 text-sm text-amber-100 px-3 py-2 focus:outline-none focus:border-amber-400" />
+          <select id="archiveFilmFilter" class="rounded-lg bg-[#181d2f] border border-slate-700 text-sm text-amber-100 px-3 py-2 focus:outline-none focus:border-amber-400">
+            <option value="all">Все 8 фильмов</option>
+            <option value="1">1. Философский камень</option>
+            <option value="2">2. Тайная комната</option>
+            <option value="3">3. Узник Азкабана</option>
+            <option value="4">4. Кубок огня</option>
+            <option value="5">5. Орден Феникса</option>
+            <option value="6">6. Принц-полукровка</option>
+            <option value="7">7. Дары Смерти: Часть 1</option>
+            <option value="8">8. Дары Смерти: Часть 2</option>
+          </select>
+          <select id="archiveDiffFilter" class="rounded-lg bg-[#181d2f] border border-slate-700 text-sm text-amber-100 px-3 py-2 focus:outline-none focus:border-amber-400">
+            <option value="all">Любая сложность</option>
+            <option value="hard">Только Сложные</option>
+            <option value="ultra">Только Ультрасложные</option>
+          </select>
+        </div>
+
+        <div id="archiveList" class="space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. VERIFIED IN-MOVIE QUESTION BANK (34 QUESTIONS)
+    // =========================================================
+    const FILM_LABELS = {
+      '1': 'Фильм 1: Философский камень',
+      '2': 'Фильм 2: Тайная комната',
+      '3': 'Фильм 3: Узник Азкабана',
+      '4': 'Фильм 4: Кубок огня',
+      '5': 'Фильм 5: Орден Феникса',
+      '6': 'Фильм 6: Принц-полукровка',
+      '7': 'Фильм 7: Дары Смерти — Ч. 1',
+      '8': 'Фильм 8: Дары Смерти — Ч. 2'
+    };
+
+    const WRONG_ROASTS = [
+      'Кринж такое не знать! Вы точно смотрели «Гарри Поттера», а не пересказ в TikTok?',
+      'Полный кринж… Похоже, вы не смотрели фильмы, а просто спали под саундтрек!',
+      'Ну это кринж уровня «магл зашёл не на ту платформу». Вы вообще смотрели киносагу?',
+      'Ой, как неловко… Не знать такое — чистый кринж. Может, вы перепутали с «Властелином колец»?',
+      'Кринж! Снейп бы снял 50 очков с вашего факультета за подозрение, что вы не смотрели ни одного фильма.',
+      'Серьёзно?! Такой промах — это кринж. Признавайтесь, смотрели «Гарри Поттера» только в мемах?',
+      'Кринж недели! Выглядит так, будто вы включили фильм фоном и ушли пить сливочное пиво.',
+      'Магический кринж! Похоже, ваши знания о фильмах стёр Локонс заклинанием «Забвение».',
+      'Увы, но это кринж. С таким ответом кажется, что вы вообще не смотрели фильмы о Гарри Поттере!',
+      'Фейспалм от Дамблдора! Не знать этого — дикий кринж, срочно пересматривать все 8 частей.',
+      'Кринж-тревога! Даже Добби в курсе этого момента, а вы будто и не открывали фильмы.',
+      'Слишком мимо! Это уже кринж — ощущение, что вы видели только рекламные трейлеры.'
+    ];
+
+    const QUESTIONS = [
+      // --- FILM 1 ---
+      {
+        id: 1,
+        film: '1',
+        difficulty: 'hard',
+        isQuote: true,
+        question: 'Какая самая первая реплика звучит в фильме «Гарри Поттер и философский камень»?',
+        options: [
+          '«Я так и знал, что вы здесь, профессор Макгонагалл»',
+          '«Добрый вечер, профессор Макгонагалл»',
+          '«Простите, вы не знаете, где мистер и миссис Поттер?»',
+          '«Наконец-то вы здесь, Альбус»'
+        ],
+        correct: 0,
+        explanation: 'Фильм открывается на Тисовой улице: Альбус Дамблдор гасит фонари делюминатором, поворачивается к кошке и произносит: «Я так и знал, что вы здесь, профессор Макгонагалл».',
+        trap: 'В фильме диалог начинается сразу с этой фразы Дамблдора, без долгого вступления про мистера Дурсля.'
+      },
+      {
+        id: 2,
+        film: '1',
+        difficulty: 'ultra',
+        question: 'Сколько заклинаний сам Гарри Поттер произносит и применяет за весь первый фильм «Философский камень»?',
+        options: [
+          'Ни одного (0)',
+          '2 (Люмос и Вингардиум Левиоса)',
+          '1 (Алохомора)',
+          '3 (Алохомора, Люмос, Петрификус Тоталус)'
+        ],
+        correct: 0,
+        explanation: 'За весь первый фильм Гарри не произносит ни одного заклинания! В лавке Олливандера палочка срабатывает сама, перо на уроке поднимает Гермиона, а дверь в коридор открывает тоже Гермиона («Алохомора»).',
+        trap: 'Многие путают с первым фильмом «Алохомору» или «Окулус Репаро», но их колдует Гермиона.'
+      },
+      {
+        id: 3,
+        film: '1',
+        difficulty: 'ultra',
+        question: 'В Большом зале Невиллу Долгопупсу приходит Напоминалка, и шар краснеет. Какая визуальная деталь прямо в этом кадре подсказывает зрителю, ЧТО именно забыл Невилл?',
+        options: [
+          'Он единственный за столом Гриффиндора сидит без чёрной школьной мантии',
+          'У него на столе нет кубка и приборов',
+          'Его галстук завязан наизнанку',
+          'Он держит в руках учебник по зельеварению вместо чар'
+        ],
+        correct: 0,
+        explanation: 'Невилл говорит: «Проблема в том, что я не помню, что забыл». Если присмотреться к кадру, все ученики за столом одеты в чёрные мантии, а Невилл — единственный в одном свитере и рубашке.',
+        trap: 'Подсказка спрятана исключительно в визуальной постановке кадра.'
+      },
+      {
+        id: 4,
+        film: '1',
+        difficulty: 'ultra',
+        question: 'Какой бортовой номер красуется на красном паровозе «Хогвартс-Экспресса» в фильмах?',
+        options: [
+          '5972',
+          '9340',
+          '4900',
+          '3817'
+        ],
+        correct: 0,
+        explanation: 'На передней табличке и сбоку на красном паровозе «Хогвартс-Экспресса» чётко указан номер 5972 (под именем «Hogwarts Castle»).',
+        trap: 'Номер 5972 многократно попадает в крупный план на платформе 9¾.'
+      },
+      {
+        id: 5,
+        film: '1',
+        difficulty: 'hard',
+        question: 'Сколько подарков получил Дадли Дурсль на свой 11-й день рождения в фильме «Философский камень», возмутившись, что это на один меньше, чем в прошлом году?',
+        options: [
+          '36',
+          '37',
+          '35',
+          '38'
+        ],
+        correct: 0,
+        explanation: 'Дядя Вернон с гордостью говорит: «Тридцать шесть, сам пересчитал!», на что Дадли кричит: «Тридцать шесть?! В прошлом году было тридцать семь!» — и тётя Петунья обещает докупить ещё два.',
+        trap: '37 было в прошлом году, а на 11-летие в фильме — ровно 36.'
+      },
+      {
+        id: 33,
+        film: '1',
+        difficulty: 'hard',
+        question: 'Какой номер носит сверхсекретный сейф в банке «Гринготтс», откуда Хагрид забирает Философский камень (и который позже пытаются ограбить)?',
+        options: [
+          '713',
+          '687',
+          '731',
+          '619'
+        ],
+        correct: 0,
+        explanation: 'Личный сейф Гарри Поттера с золотом имеет номер 687, а пустой на момент ограбления сейф, где хранился Философский камень, — это сейф № 713.',
+        trap: 'Самая частая ошибка — перепутать 713 с личным сейфом Гарри (687).'
+      },
+
+      // --- FILM 2 ---
+      {
+        id: 6,
+        film: '2',
+        difficulty: 'hard',
+        question: 'Какой из 8 фильмов о Гарри Поттере является самым длинным по хронометражу (театральная версия)?',
+        options: [
+          'Гарри Поттер и Тайная комната',
+          'Гарри Поттер и Кубок огня',
+          'Гарри Поттер и Принц-полукровка',
+          'Гарри Поттер и Орден Феникса'
+        ],
+        correct: 0,
+        explanation: '«Тайная комната» длится 2 часа 41 минуту (161 минуту) — это самый длинный фильм во всей окталогии. На втором месте «Кубок огня» (157 минут), а самый короткий — «Дары Смерти: Часть 2» (130 минут).',
+        trap: 'Книга «Орден Феникса» — самая толстая, но фильм по ней один из самых коротких.'
+      },
+      {
+        id: 7,
+        film: '2',
+        difficulty: 'hard',
+        question: 'Кто чинит разбитые очки Гарри в Косом переулке в фильме «Тайная комната»?',
+        options: [
+          'Гермиона Грейнджер',
+          'Артур Уизли',
+          'Молли Уизли',
+          'Рубеус Хагрид'
+        ],
+        correct: 0,
+        explanation: 'В фильме очки Гарри чинит Гермиона заклинанием «Окулус Репаро» прямо в Косом переулке (хотя по правилам несовершеннолетним нельзя колдовать вне школы!).',
+        trap: 'В книге очки чинит Артур Уизли, а в фильме сцену отдали Гермионе.'
+      },
+      {
+        id: 8,
+        film: '2',
+        difficulty: 'ultra',
+        question: '«Тайная комната» — ЕДИНСТВЕННЫЙ фильм серии со сценой после титров. Что именно в ней показано?',
+        options: [
+          'Витрина книжного магазина с новой книгой Локонса «Кто я?» (Who Am I?)',
+          'Добби, примеряющий разные носки в прачечной Хогвартса',
+          'Корнелиус Фадж, подписывающий указ об освобождении Хагрида',
+          'Сбежавшая в Запретный лес машина Форд «Англия»'
+        ],
+        correct: 0,
+        explanation: 'После титров камера показывает витрину «Флориш и Блоттс», где выставлена новая книга потерявшего память Златопуста Локонса под названием «Кто я?» (Who Am I?), а на обложке он сидит в смирительной рубашке.',
+        trap: 'Многие выключают фильм на титрах и не видят судьбу Локонса.'
+      },
+      {
+        id: 9,
+        film: '2',
+        difficulty: 'ultra',
+        question: 'Какое заклинание едва не произносит Люциус Малфой в адрес Гарри в конце «Тайной комнаты», прежде чем Добби отбрасывает его?',
+        options: [
+          '«Авада...» (Авада Кедавра)',
+          '«Круцио...» (Круциатус)',
+          '«Сектум...» (Сектумсемпра)',
+          '«Экспелли...» (Экспеллиармус)'
+        ],
+        correct: 0,
+        explanation: 'После освобождения Добби разъярённый Люциус замахивается палочкой на 12-летнего Гарри и успевает отчётливо начать смертельное проклятие: «Авада...», пока Добби не останавливает его.',
+        trap: 'В фильме Люциус буквально пытается убить Гарри прямо в коридоре Хогвартса!'
+      },
+
+      // --- FILM 3 ---
+      {
+        id: 10,
+        film: '3',
+        difficulty: 'ultra',
+        question: 'В «Узнике Азкабана» Дамблдор говорит Гарри и Гермионе: «Три оборота будет достаточно». На какое точное время на часах они переносятся в прошлое из полуночи?',
+        options: [
+          '19:30 (7:30 вечера)',
+          '21:00 (9:00 вечера)',
+          '20:30 (8:30 вечера)',
+          '18:00 (6:00 вечера)'
+        ],
+        correct: 0,
+        explanation: 'В фильме хорошо видно, как стрелки часов в больничном крыле с полуночи отматываются ровно на 19:30 — то есть в киноверсии 3 оборота Маховика времени откатили время на 4,5 часа (по 1,5 часа за оборот)!',
+        trap: 'По логике книги 1 оборот = 1 час, но в фильме на часах чётко показано 7:30!'
+      },
+      {
+        id: 11,
+        film: '3',
+        difficulty: 'ultra',
+        question: 'В «Дырявом котле» в начале «Узника Азкабана» волшебник размешивает чай, не касаясь ложки, и увлечённо читает магловскую книгу. Какую именно?',
+        options: [
+          '«Краткая история времени» Стивена Хокинга',
+          '«Происхождение видов» Чарльза Дарвина',
+          '«1984» Джорджа Оруэлла',
+          '«Теория относительности» Альберта Эйнштейна'
+        ],
+        correct: 0,
+        explanation: 'Ироничная сцена в «Дырявом котле»: волшебник, легко нарушающий законы физики взмахом пальца, сидит за столом и читает «Краткую историю времени» (A Brief History of Time) Стивена Хокинга.',
+        trap: 'Книгу видно крупным планом всего пару секунд в начале сцены.'
+      },
+      {
+        id: 12,
+        film: '3',
+        difficulty: 'hard',
+        question: 'В каком ТОЧНОМ порядке перечислены имена создателей на обложке Карты Мародёров в «Узнике Азкабана»?',
+        options: [
+          'Лунатик, Хвост, Бродяга и Сохатый (Moony, Wormtail, Padfoot, Prongs)',
+          'Сохатый, Бродяга, Лунатик и Хвост',
+          'Бродяга, Лунатик, Сохатый и Хвост',
+          'Лунатик, Бродяга, Сохатый и Хвост'
+        ],
+        correct: 0,
+        explanation: 'Точный порядок — «Господа Лунатик, Хвост, Бродяга и Сохатый» (Moony, Wormtail, Padfoot, and Prongs).',
+        trap: 'Часто путают местами Бродягу и Хвоста.'
+      },
+      {
+        id: 13,
+        film: '3',
+        difficulty: 'ultra',
+        question: 'Имя какого знаменитого магозоолога можно заметить в качестве пасхалки на Карте Мародёров в фильме «Узник Азкабана»?',
+        options: [
+          'Ньют Саламандер (Newt Scamander)',
+          'Геллерт Грин-де-Вальд',
+          'Николас Фламель',
+          'Тесей Саламандер'
+        ],
+        correct: 0,
+        explanation: 'Когда Фред и Джордж показывают Гарри Карту Мародёров, на одном из разворотов в коридорах Хогвартса среди точек с именами отчётливо видна подпись «Newt Scamander».',
+        trap: 'Эта пасхалка есть исключительно в фильме «Узник Азкабана».'
+      },
+      {
+        id: 34,
+        film: '3',
+        difficulty: 'hard',
+        question: 'Каким взрывным заклинанием Гермиона выносит дверь камеры Сириуса Блэка на вершине Тёмной башни в фильме «Узник Азкабана»?',
+        options: [
+          '«Бомбарда!» (Bombarda)',
+          '«Алохомора!» (Alohomora)',
+          '«Редукто!» (Reducto)',
+          '«Конфринго!» (Confringo)'
+        ],
+        correct: 0,
+        explanation: 'В фильме Гермиона кричит «Бомбарда!» и буквально взрывает решётку/дверь камеры Сириуса.',
+        trap: 'В книге Гермиона тихо открыла окно заклинанием «Алохомора», а «Бомбарду» придумали именно для фильма.'
+      },
+
+      // --- FILM 4 ---
+      {
+        id: 14,
+        film: '4',
+        difficulty: 'hard',
+        question: 'Какой второстепенный гриффиндорец появляется в «Кубке огня» (и последующих фильмах) как замена братьям Колину и Деннису Криви, хотя его вообще не было в книгах?',
+        options: [
+          'Найджел Уолперт',
+          'Шеймус Уоррен',
+          'Кормак Маклагген',
+          'Ли Джордан'
+        ],
+        correct: 0,
+        explanation: 'Найджел Уолперт (мальчик, который в «Кубке огня» просит у Гарри автограф Рона, а позже состоит в Отряде Дамблдора) существует только в фильмах и отсутствует в книгах.',
+        trap: 'Многие зрители уверены, что Найджел был в книгах, но это чисто экранный персонаж.'
+      },
+      {
+        id: 15,
+        film: '4',
+        difficulty: 'ultra',
+        question: 'В «Кубке огня» в кадре уже спрятан символ Даров Смерти. Где именно он находится?',
+        options: [
+          'В кабинете Дамблдора — стеклянный сувенир в виде треугольника со сферой и стержнем',
+          'На обложке дневника Барти Крауча-младшего',
+          'Над входом в палатку чемпионов перед первым испытанием',
+          'На золотом яйце с песней русалок'
+        ],
+        correct: 0,
+        explanation: 'Во время сцены с Омутом памяти в кабинете Дамблдора на полке за стеклом стоит украшение в виде пирамидки/треугольника со сферой и вертикальной линией внутри — точная геометрия Даров Смерти.',
+        trap: 'Символ мелькает на заднем плане задолго до того, как о Дарах Смерти впервые заговорят в 7-й части.'
+      },
+      {
+        id: 16,
+        film: '4',
+        difficulty: 'ultra',
+        question: 'Какого цвета галстук-бабочка на Гарри Поттере на Святочном балу в «Кубке огня»?',
+        options: [
+          'Белый',
+          'Чёрный',
+          'Бордовый',
+          'Серебристый'
+        ],
+        correct: 0,
+        explanation: 'У Гарри на Святочном балу белый галстук-бабочка (в отличие от чёрного бантика у Рона в его кружевной мантии).',
+        trap: 'Обычно все помнят только кружевную мантию Рона, но цвет бабочки Гарри проверяет настоящую наблюдательность.'
+      },
+      {
+        id: 17,
+        film: '4',
+        difficulty: 'hard',
+        question: 'Какая навязчивая мимическая привычка выдаёт Барти Крауча-младшего даже тогда, когда он находится под Оборотным зельем в облике Грозного Глаза Грюма?',
+        options: [
+          'Быстрое змеиное высовывание языка и облизывание уголка губ',
+          'Постоянное постукивание средним пальцем по деревянному протезу',
+          'Нервное подёргивание левой брови перед заклинанием',
+          'Прищур здорового глаза при упоминании Дамблдора'
+        ],
+        correct: 0,
+        explanation: 'И настоящий Барти Крауч-младший, и «Грюм» под Оборотным зельем периодически делают резкое движение языком в уголок рта — именно по этому тику Крауч-старший узнаёт сына на улице перед гибелью.',
+        trap: 'Деталь, которая связывает вступительную сцену в доме Реддлов с финальным разоблачением.'
+      },
+      {
+        id: 21,
+        film: '4',
+        difficulty: 'ultra',
+        question: 'Какое заклинание произносит Гарри в лабиринте в «Кубке огня», чтобы пустить в небо красные искры и позвать помощь для Флёр Делакур?',
+        options: [
+          '«Перикулум!» (Periculum)',
+          '«Вермиллиус!» (Vermillious)',
+          '«Флагранте!» (Flagrante)',
+          '«Сонорус!» (Sonorus)'
+        ],
+        correct: 0,
+        explanation: 'Когда живая изгородь затягивает Флёр, Гарри направляет палочку в небо и произносит заклинание «Перикулум!» (Periculum), выпуская красный сигнальный залп.',
+        trap: 'В книге заклинание красных искр вообще не называется вслух — «Перикулум» звучит именно в фильме.'
+      },
+
+      // --- FILM 5 ---
+      {
+        id: 18,
+        film: '5',
+        difficulty: 'hard',
+        question: 'Кто выдаёт Амбридж местонахождение Отряда Дамблдора в фильме «Орден Феникса» и при каких обстоятельствах?',
+        options: [
+          'Чжоу Чанг — под действием сыворотки правды (Веритасерума)',
+          'Мариэтта Эджком — добровольно, за что на лице проступает слово «ЯБЕДА»',
+          'Найджел Уолперт — после того как у него отняли метлу',
+          'Деннис Криви — под заклятием Империус'
+        ],
+        correct: 0,
+        explanation: 'В фильме Мариэтту Эджком вообще не показали. Амбридж использует Веритасерум (который ей передал Снейп), и под его действием Выручай-комнату выдаёт сама Чжоу Чанг — из-за чего Гарри позже понимает, что она не виновата.',
+        trap: 'Классическая разница: в книге предала Мариэтта, в фильме — Чжоу под сывороткой правды.'
+      },
+      {
+        id: 19,
+        film: '5',
+        difficulty: 'ultra',
+        question: 'Какой точный номер носит Декрет об образовании, которым Долорес Амбридж назначается директором Хогвартса в фильме «Орден Феникса»?',
+        options: [
+          '№ 119',
+          '№ 28',
+          '№ 24',
+          '№ 68'
+        ],
+        correct: 0,
+        explanation: 'В фильме стена у Большого зала буквально заклеена десятками лишних декретов, и приказ о назначении Амбридж директором вместо Дамблдора имеет номер 119!',
+        trap: 'Ловушка для книжников: в книге этот декрет был под номером 28, а в фильме — 119.'
+      },
+      {
+        id: 20,
+        film: '5',
+        difficulty: 'hard',
+        question: 'Какого цвета волосы у Нимфадоры Тонкс в момент её САМОГО ПЕРВОГО появления на экране в «Ордене Феникса»?',
+        options: [
+          'Фиолетового',
+          'Ярко-розового (цвета жвачки)',
+          'Огненно-красного',
+          'Синего'
+        ],
+        correct: 0,
+        explanation: 'Когда Тонкс впервые появляется на кухне на площади Гриммо, у неё короткие фиолетовые волосы, хотя в книге при первой встрече они ярко-розовые.',
+        trap: 'Книжники почти всегда отвечают «розовый» и ошибаются.'
+      },
+
+      // --- FILM 6 ---
+      {
+        id: 22,
+        film: '6',
+        difficulty: 'hard',
+        question: 'Какой реальный лондонский мост Пожиратели Смерти обрушивают в Темзу в открывающей сцене фильма «Принц-полукровка»?',
+        options: [
+          'Мост Миллениум (Millennium Bridge)',
+          'Тауэрский мост (Tower Bridge)',
+          'Вестминстерский мост (Westminster Bridge)',
+          'Мост Ватерлоо (Waterloo Bridge)'
+        ],
+        correct: 0,
+        explanation: 'Фильм открывается эффектным крушением пешеходного моста Миллениум (в книге обрушили вымышленный мост Брокдейл).',
+        trap: 'В книге разрушен безымянный мост, а в фильме выбрали узнаваемый Миллениум.'
+      },
+      {
+        id: 23,
+        film: '6',
+        difficulty: 'hard',
+        question: 'Кто ПЕРВЫМ поднимает зажжённую палочку вверх в знак почтения после гибели Дамблдора в финале «Принца-полукровки»?',
+        options: [
+          'Профессор Минерва Макгонагалл',
+          'Гарри Поттер',
+          'Рубеус Хагрид',
+          'Джинни Уизли'
+        ],
+        correct: 0,
+        explanation: 'У подножия Астрономической башни Гарри склоняется над телом Дамблдора, и именно профессор Макгонагалл первой медленно поднимает сияющую палочку к небу, разгоняя Чёрную Метку, после чего к ней присоединяются остальные.',
+        trap: 'Похороны Дамблдора из фильма вырезали — осталась только эта сцена с палочками.'
+      },
+      {
+        id: 24,
+        film: '6',
+        difficulty: 'ultra',
+        question: 'Как звали золотую рыбку, в которую превратился лепесток лилии, подаренный Лили Поттер профессору Слизнорту (история только из фильма «Принц-полукровка»)?',
+        options: [
+          'Фрэнсис (Francis)',
+          'Арчибальд (Archibald)',
+          'Лили (Lily)',
+          'Оливер (Oliver)'
+        ],
+        correct: 0,
+        explanation: 'В разговоре с Гарри под действием Феликс Фелицис Гораций Слизнорт рассказывает о рыбке Фрэнсис: в день смерти Лили аквариум оказался пуст — её чары исчезли вместе с ней.',
+        trap: 'Этой истории с рыбкой вообще нет в книге — она существует только в 6-м фильме.'
+      },
+      {
+        id: 25,
+        film: '6',
+        difficulty: 'ultra',
+        question: 'Какие три запаха чувствует Гермиона в Амортенции (любовном зелье) в фильме «Принц-полукровка»?',
+        options: [
+          'Свежескошенная трава, новый пергамент и мятная зубная паста',
+          'Свежескошенная трава, новый пергамент и волосы Рона',
+          'Старые книги, дождь и тыквенный сок',
+          'Костёр, новый пергамент и корица'
+        ],
+        correct: 0,
+        explanation: 'В фильме Гермиона вслух называет три запаха: свежескошенную траву, новый пергамент и… мятную зубную пасту (намекая на сцену в Норе, где Рон вытирал зубную пасту с её щеки).',
+        trap: 'В книге Гермиона смущается и обрывает фразу на третьем запахе, а в фильме прямо называет мятную зубную пасту!'
+      },
+
+      // --- FILM 7 (PART 1) ---
+      {
+        id: 26,
+        film: '7',
+        difficulty: 'hard',
+        question: 'Под какую песню Ника Кейва (Nick Cave and the Bad Seeds) Гарри и Гермиона танцуют в палатке в «Дарах Смерти: Часть 1»?',
+        options: [
+          '«O Children»',
+          '«Red Right Hand»',
+          '«Into My Arms»',
+          '«The Weeping Song»'
+        ],
+        correct: 0,
+        explanation: 'Сцена танца в палатке после ухода Рона, которой не было в книге, сопровождается песней «O Children» группы Nick Cave and the Bad Seeds.',
+        trap: 'Сам танец Гарри и Гермионы — чисто киношная сцена.'
+      },
+      {
+        id: 27,
+        film: '7',
+        difficulty: 'hard',
+        question: 'В какую сотрудницу Министерства магии превращается Гермиона с помощью Оборотного зелья при проникновении в Министерство в «Дарах Смерти: Часть 1»?',
+        options: [
+          'Мафальда Хопкирк',
+          'Мэри Кроткотт',
+          'Амелия Боунс',
+          'Берта Джоркинс'
+        ],
+        correct: 0,
+        explanation: 'Гермиона принимает облик Мафальды Хопкирк — сотрудницы Сектора неправомерного использования магии (той самой, что присылала Гарри письма с предупреждениями во 2-м и 5-м фильмах).',
+        trap: 'Многие помнят Альберта Ранкорна (Гарри) и Рега Кроткотта (Рон), но забывают имя Мафальды Хопкирк.'
+      },
+      {
+        id: 28,
+        film: '7',
+        difficulty: 'hard',
+        question: 'Какую жестокую деталь в сцене пытки Гермионы в поместье Малфоев добавили в фильм «Дары Смерти: Часть 1» (в книге этого не было)?',
+        options: [
+          'Беллатриса вырезает кинжалом слово «Грязнокровка» (Mudblood) на руке Гермионы',
+          'Беллатриса отрезает Гермионе прядь волос и сжигает её',
+          'Люциус Малфой разбивает палочку Гермионы о камень',
+          'Нагайна обвивается вокруг ног Гермионы во время допроса'
+        ],
+        correct: 0,
+        explanation: 'В книге Беллатриса пытает Гермиону Круциатусом, а в фильме она оставляет на её предплечье вырезанный кинжалом шрам «Mudblood».',
+        trap: 'Этот шрам виден на руке Гермионы и в сценах следующего фильма.'
+      },
+
+      // --- FILM 8 (PART 2) ---
+      {
+        id: 29,
+        film: '8',
+        difficulty: 'hard',
+        question: 'Кто вызывает Адское пламя (Fiendfyre) в Выручай-комнате в фильме «Дары Смерти: Часть 2»?',
+        options: [
+          'Грегори Гойл',
+          'Винсент Крэбб',
+          'Блейз Забини',
+          'Драко Малфой'
+        ],
+        correct: 0,
+        explanation: 'В фильме именно Грегори Гойл вызывает неуправляемое Адское пламя и погибает в нём (тогда как в книге это был Винсент Крэбб).',
+        trap: 'Классическая ошибка квизёров: отвечать по книге «Крэбб», хотя в фильме это точно Гойл!'
+      },
+      {
+        id: 30,
+        film: '8',
+        difficulty: 'ultra',
+        isQuote: true,
+        question: 'Кто произносит САМУЮ ПЕРВУЮ реплику в фильме «Дары Смерти: Часть 2» и что именно он говорит?',
+        options: [
+          'Полумна Лавгуд: «Здесь так красиво» (в коттедже «Ракушка»)',
+          'Билл Уизли: «Он не вернётся, Гарри»',
+          'Волан-де-Морт: «Теперь она моя»',
+          'Гермиона Грейнджер: «Нам нужно в Гринготтс»'
+        ],
+        correct: 0,
+        explanation: 'После безмолвного пролога со Снейпом у окна Хогвартса и Волан-де-Мортом у гробницы Дамблдора действие переносится в коттедж «Ракушка», где первой говорит Полумна Лавгуд: «Здесь так красиво» («It\'s beautiful here»).',
+        trap: 'У Снейпа и Волан-де-Морта в первых сценах фильма нет ни одной реплики.'
+      },
+      {
+        id: 31,
+        film: '8',
+        difficulty: 'ultra',
+        question: 'Какого цвета платье на Ариане Дамблдор на её портрете в трактире «Кабанья голова» в «Дарах Смерти: Часть 2»?',
+        options: [
+          'Голубого (в светлую полоску)',
+          'Белого с кружевным воротником',
+          'Бледно-розового',
+          'Тёмно-зелёного'
+        ],
+        correct: 0,
+        explanation: 'На портрете (и при выходе к потайному проходу в Выручай-комнату) юная Ариана Дамблдор одета в скромное голубое платье в полоску.',
+        trap: 'Вопрос на предельную внимательность к визуальным деталям финала.'
+      },
+      {
+        id: 32,
+        film: '8',
+        difficulty: 'hard',
+        isQuote: true,
+        question: 'Какое САМОЕ ПОСЛЕДНЕЕ слово произносится в диалоге перед финальными титрами «Даров Смерти: Часть 2» (и всей киносаги)?',
+        options: [
+          '«Готов» (Ready) — Гарри своему сыну',
+          '«Хогвартс» (Hogwarts) — Альбус Северус',
+          '«Всегда» (Always) — закадровый голос',
+          '«Иди» (Go) — Джинни детям'
+        ],
+        correct: 0,
+        explanation: 'На платформе 9¾, успокоив сына Альбуса Северуса, что Шляпа учтёт его выбор, Гарри спрашивает: «Ты готов?» — в оригинале финальное слово всей киносаги: «Ready» («Готов»).',
+        trap: 'В книге последняя фраза — «Всё было хорошо» (All was well), а в фильме — «Ready».'
+      },
+      {
+        id: 35,
+        film: '3',
+        difficulty: 'hard',
+        isQuote: true,
+        question: 'В каком именно фильме Дамблдор произносит знаменитую фразу «Счастье можно найти даже в самые тёмные времена, если не забывать обращаться к свету»?',
+        options: [
+          'Гарри Поттер и Узник Азкабана',
+          'Гарри Поттер и Кубок огня',
+          'Гарри Поттер и Орден Феникса',
+          'Гарри Поттер и Тайная комната'
+        ],
+        correct: 0,
+        explanation: 'Эта культовая цитата звучит на вступительном пиру в начале «Узника Азкабана», когда Дамблдор предупреждает учеников о дементорах.',
+        trap: 'В книгах этой фразы вообще нет — её придумали сценаристы 3-го фильма!'
+      },
+      {
+        id: 36,
+        film: '6',
+        difficulty: 'hard',
+        isQuote: true,
+        question: '«Почему, когда что-то случается, вы трое всегда оказываетесь рядом?» — Как в фильме «Принц-полукровка» Рон отвечает на этот вопрос профессора Макгонагалл?',
+        options: [
+          '«Поверьте, профессор, я задаюсь тем же вопросом уже шесть лет»',
+          '«Честное слово, на этот раз это не мы!»',
+          '«Мы просто шли в библиотеку, профессор»',
+          '«Спросите у Гарри, это всё его шрам»'
+        ],
+        correct: 0,
+        explanation: 'После проклятия Кэти Белл Макгонагалл отчитывает троицу, и Рон выдаёт одну из самых смешных кино-реплик: «Поверьте, профессор, я задаюсь тем же вопросом уже шесть лет».',
+        trap: 'Самого этого диалога не было в книге — он полностью создан для фильма.'
+      },
+      {
+        id: 37,
+        film: '4',
+        difficulty: 'hard',
+        isQuote: true,
+        question: 'Кому и в каком фильме Гермиона в ярости выкрикивает фразу «Я не сова!» (I\'m not an owl!)?',
+        options: [
+          'Гарри и Рону в «Кубке огня»',
+          'Фреду и Джорджу в «Ордене Феникса»',
+          'Джинни и Полумне в «Принце-полукровке»',
+          'Рону и Лаванде в «Принце-полукровке»'
+        ],
+        correct: 0,
+        explanation: 'В «Кубке огня» после ссоры Гарри и Рон не разговаривают друг с другом напрямую и пытаются передавать сообщения через Гермиону, пока та не срывается: «Я не сова!».',
+        trap: 'Этой реплики нет в книге — это эксклюзивная шутка из 4-го фильма.'
+      },
+      {
+        id: 38,
+        film: '6',
+        difficulty: 'ultra',
+        isQuote: true,
+        question: 'Кто и при каких обстоятельствах произносит в «Принце-полукровке» фразу «...Не говоря уже о жвалах!» (Not to mention the pincers!), щёлкая при этом пальцами?',
+        options: [
+          'Гарри Поттер под зельем «Феликс Фелицис» — на похоронах Арагога',
+          'Рон Уизли в Запретном лесу — вспоминая акромантулов',
+          'Профессор Слизнорт — когда собирает яд Арагога',
+          'Рубеус Хагрид — объясняя, почему Арагог был безобидным'
+        ],
+        correct: 0,
+        explanation: 'Выпив «Феликс Фелицис», раскрепощённый Гарри у хижины Хагрида рассказывает о смертельной опасности акромантулов и добавляет с жестом клешней: «Не говоря уже о жвалах!».',
+        trap: 'Культовый импровизационный момент из 6-го фильма, отсутствующий в книге.'
+      },
+      {
+        id: 39,
+        film: '6',
+        difficulty: 'ultra',
+        isQuote: true,
+        question: 'Каким ошибочным именем профессор Слизнорт называет Рона Уизли в фильме «Принц-полукровка» («Рад тебя видеть, ...»)?',
+        options: [
+          'Уолленби (Wallenby)',
+          'Уизелтон (Weaselby)',
+          'Уимблдон (Wimbledon)',
+          'Ранкорн (Runcorn)'
+        ],
+        correct: 0,
+        explanation: 'Слизнорт постоянно забывает имя Рона, так как тот не входит в «Клуб слизней», и в фильме обращается к нему как «Уолленби» (Wallenby).',
+        trap: 'В русском дубляже и оригинале звучит именно «Уолленби» (Wallenby).'
+      },
+      {
+        id: 40,
+        film: '8',
+        difficulty: 'ultra',
+        isQuote: true,
+        question: 'О какой девушке Невилл Долгопупс в разгар Битвы за Хогвартс в «Дарах Смерти: Часть 2» внезапно говорит Гарри: «Я без ума от неё! Пора бы ей сказать, ведь к рассвету мы оба, скорее всего, будем мертвы»?',
+        options: [
+          'Полумна Лавгуд',
+          'Ханна Аббот',
+          'Джинни Уизли',
+          'Падма Патил'
+        ],
+        correct: 0,
+        explanation: 'В фильме у Невилла и Полумны добавлена романтическая линия: во время битвы Невилл признаётся Гарри, что «без ума от неё» и хочет успеть ей об этом сказать.',
+        trap: 'В книгах Невилл и Полумна никогда не были парой (Невилл женился на Ханне Аббот).'
+      }
+    ];
+
+    const HOUSES = [
+      { id: 'gryffindor', name: 'Гриффиндор', emoji: '🦁', color: '#ae0001', glow: 'rgba(174, 0, 1, 0.35)', badgeClass: 'bg-red-950/70 border-red-500/40 text-red-200' },
+      { id: 'slytherin', name: 'Слизерин', emoji: '🐍', color: '#1a472a', glow: 'rgba(26, 71, 42, 0.45)', badgeClass: 'bg-emerald-950/70 border-emerald-500/40 text-emerald-200' },
+      { id: 'ravenclaw', name: 'Когтевран', emoji: '🦅', color: '#0e1a40', glow: 'rgba(56, 114, 200, 0.35)', badgeClass: 'bg-sky-950/70 border-sky-500/40 text-sky-200' },
+      { id: 'hufflepuff', name: 'Пуффендуй', emoji: '🦡', color: '#d4af37', glow: 'rgba(212, 175, 55, 0.35)', badgeClass: 'bg-amber-950/70 border-amber-500/40 text-amber-200' }
+    ];
+
+    const MODES = [
+      { id: 'marathon', title: 'Полный марафон', desc: 'Все 40 вопросов (сложные + ультра)', count: 40 },
+      { id: 'quotes', title: '💬 Фразы и цитаты', desc: 'Реплики героев и кино-цитаты (9 вопросов)', count: 9 },
+      { id: 'ultra', title: 'Только Ультрасложные', desc: 'Самые жёсткие вопросы уровня «Отдел тайн»', count: 18 },
+      { id: 'express', title: 'Экспресс-раунд', desc: '10 случайных вопросов для разминки', count: 10 }
+    ];
+
+    // =========================================================
+    // 2. STATE & SOUND ENGINE (Web Audio API)
+    // =========================================================
+    const state = {
+      view: 'start',
+      house: 'ravenclaw',
+      mode: 'marathon',
+      filmFilter: 'all',
+      timerEnabled: false,
+      muted: false,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      felixLeft: 2,
+      answeredCurrent: false,
+      eliminatedIndices: [],
+      answersLog: [],
+      timerInterval: null,
+      timeLeft: 30,
+      reviewFilter: 'all',
+      archiveShowAll: false,
+      lastRoastIndex: -1
+    };
+
+    let audioCtx = null;
+    function playTone(type) {
+      if (state.muted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        if (type === 'correct') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.08, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.07);
+            osc.stop(now + i * 0.07 + 0.26);
+          });
+        } else if (type === 'wrong') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        } else if (type === 'felix') {
+          [659.25, 880].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.06, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.24);
+          });
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    // =========================================================
+    // 3. HELPERS & DOM REFERENCES
+    // =========================================================
+    const el = (id) => document.getElementById(id);
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getNextRoast() {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * WRONG_ROASTS.length);
+      } while (idx === state.lastRoastIndex && WRONG_ROASTS.length > 1);
+      state.lastRoastIndex = idx;
+      return WRONG_ROASTS[idx];
+    }
+
+    function prepareQuestionWithShuffledOptions(q) {
+      const indexed = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+      const shuffled = shuffle(indexed);
+      return {
+        ...q,
+        shuffledOptions: shuffled.map(o => o.text),
+        correctShuffledIndex: shuffled.findIndex(o => o.isCorrect)
+      };
+    }
+
+    function setView(viewName) {
+      state.view = viewName;
+      ['viewStart', 'viewQuiz', 'viewResults', 'viewArchive'].forEach(v => el(v).classList.add('hidden'));
+      if (viewName === 'start') el('viewStart').classList.remove('hidden');
+      if (viewName === 'quiz') el('viewQuiz').classList.remove('hidden');
+      if (viewName === 'results') el('viewResults').classList.remove('hidden');
+      if (viewName === 'archive') el('viewArchive').classList.remove('hidden');
+
+      const isArchive = viewName === 'archive';
+      el('navQuizBtn').className = isArchive
+        ? 'px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-amber-500/40 hover:text-amber-200 transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-500/30 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition';
+      el('navArchiveBtn').className = !isArchive
+        ? 'px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-amber-500/40 hover:text-amber-200 transition'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium border border-amber-500/30 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition';
+    }
+
+    function loadBestRecord() {
+      try {
+        const raw = localStorage.getItem('hp_movie_quiz_best');
+        if (raw) {
+          const data = JSON.parse(raw);
+          el('bestRecordText').textContent = `${data.score}/${data.total} (${data.percent}%) — ${data.houseName}`;
+          el('bestRecordBox').classList.remove('hidden');
+        } else {
+          el('bestRecordBox').classList.add('hidden');
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveBestRecord(score, total, percent) {
+      try {
+        const houseObj = HOUSES.find(h => h.id === state.house) || HOUSES[0];
+        const prevRaw = localStorage.getItem('hp_movie_quiz_best');
+        const prev = prevRaw ? JSON.parse(prevRaw) : null;
+        if (!prev || percent > prev.percent || (percent === prev.percent && score > prev.score)) {
+          localStorage.setItem('hp_movie_quiz_best', JSON.stringify({
+            score,
+            total,
+            percent,
+            houseName: houseObj.name
+          }));
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    // =========================================================
+    // 4. START SCREEN RENDERING
+    // =========================================================
+    function renderStartControls() {
+      const houseGrid = el('houseGrid');
+      houseGrid.innerHTML = '';
+      HOUSES.forEach(h => {
+        const active = state.house === h.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition ${
+          active
+            ? 'border-amber-400 bg-amber-500/15 text-amber-100 shadow-md shadow-amber-500/10'
+            : 'border-slate-700/90 bg-slate-900/60 text-slate-300 hover:border-amber-500/40'
+        }`;
+        btn.innerHTML = `<span class="text-base">${h.emoji}</span><span>${h.name}</span>`;
+        btn.addEventListener('click', () => {
+          state.house = h.id;
+          document.documentElement.style.setProperty('--house-accent', h.color);
+          document.documentElement.style.setProperty('--house-glow', h.glow);
+          renderStartControls();
+        });
+        houseGrid.appendChild(btn);
+      });
+
+      const modeGrid = el('modeGrid');
+      modeGrid.innerHTML = '';
+      MODES.forEach(m => {
+        const active = state.mode === m.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3.5 rounded-xl border text-left transition ${
+          active
+            ? 'border-amber-400 bg-amber-500/15 text-amber-50 shadow-md shadow-amber-500/10'
+            : 'border-slate-700/90 bg-slate-900/60 text-slate-300 hover:border-amber-500/40'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-sm">${m.title}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-800/90 text-amber-300">${m.id === 'marathon' ? '40' : m.id === 'quotes' ? 'Цитаты' : m.id === 'ultra' ? 'Ультра' : '10'}</span>
+          </div>
+          <div class="text-xs text-slate-400">${m.desc}</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.mode = m.id;
+          renderStartControls();
+        });
+        modeGrid.appendChild(btn);
+      });
+
+      loadBestRecord();
+    }
+
+    // =========================================================
+    // 5. QUIZ ENGINE
+    // =========================================================
+    function startQuiz() {
+      stopTimer();
+      let pool = [...QUESTIONS];
+
+      if (state.filmFilter !== 'all') {
+        pool = pool.filter(q => q.film === state.filmFilter);
+      }
+
+      if (state.mode === 'ultra') {
+        const ultraPool = pool.filter(q => q.difficulty === 'ultra');
+        pool = ultraPool.length ? ultraPool : pool;
+      } else if (state.mode === 'quotes') {
+        const quotePool = pool.filter(q => q.isQuote);
+        pool = quotePool.length ? quotePool : pool;
+      }
+
+      pool = shuffle(pool);
+      if (state.mode === 'express' && pool.length > 10) {
+        pool = pool.slice(0, 10);
+      }
+
+      state.questions = pool.map(prepareQuestionWithShuffledOptions);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.felixLeft = 2;
+      state.answersLog = [];
+      state.reviewFilter = 'all';
+
+      setView('quiz');
+      renderQuestion();
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.timerEnabled) {
+        el('timerContainer').classList.add('hidden');
+        return;
+      }
+      el('timerContainer').classList.remove('hidden');
+      state.timeLeft = 30;
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft -= 1;
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          stopTimer();
+          if (!state.answeredCurrent) {
+            handleAnswer(-1, true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      el('timerSeconds').textContent = `${Math.max(0, state.timeLeft)}с`;
+      const pct = Math.max(0, (state.timeLeft / 30) * 100);
+      const bar = el('timerBar');
+      bar.style.width = `${pct}%`;
+      bar.className = `h-full transition-all duration-200 ${
+        state.timeLeft <= 7 ? 'bg-rose-500' : state.timeLeft <= 15 ? 'bg-amber-400' : 'bg-emerald-400'
+      }`;
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      state.answeredCurrent = false;
+      state.eliminatedIndices = [];
+
+      el('qProgressText').textContent = `Вопрос ${state.currentIndex + 1} из ${total}`;
+      el('qFilmBadge').textContent = FILM_LABELS[q.film] || 'Киносерия';
+      el('qScoreText').textContent = `Очки: ${state.score}`;
+
+      const diffBadge = el('qDiffBadge');
+      if (q.difficulty === 'ultra') {
+        diffBadge.textContent = '💀 Ультрасложный';
+        diffBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-medium bg-rose-950/80 border border-rose-500/40 text-rose-200';
+      } else {
+        diffBadge.textContent = '⚡ Сложный';
+        diffBadge.className = 'text-xs px-2.5 py-0.5 rounded-full font-medium bg-amber-950/80 border border-amber-500/40 text-amber-200';
+      }
+
+      if (state.streak >= 2) {
+        el('qStreakBadge').textContent = `🔥 Серия: ${state.streak}`;
+        el('qStreakBadge').classList.remove('hidden');
+      } else {
+        el('qStreakBadge').classList.add('hidden');
+      }
+
+      el('qProgressBar').style.width = `${(state.currentIndex / total) * 100}%`;
+      el('qText').textContent = q.question;
+
+      el('felixCount').textContent = state.felixLeft;
+      el('felixBtn').disabled = state.felixLeft <= 0;
+
+      el('feedbackBox').classList.add('hidden');
+      el('wrongRoastBanner').classList.add('hidden');
+      el('nextQuestionBtn').classList.add('hidden');
+      el('nextQuestionBtn').textContent = state.currentIndex === total - 1 ? 'Показать результаты →' : 'Следующий вопрос →';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = el('optionsContainer');
+      container.innerHTML = '';
+
+      q.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.idx = idx;
+        btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-700/90 bg-[#171c2e] text-sm sm:text-base text-slate-100 flex items-start gap-3';
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-800 border border-amber-500/25 flex items-center justify-center text-xs font-bold text-amber-300 mt-0.5">${letters[idx]}</span>
+          <span class="leading-snug">${optText}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx, false));
+        container.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function useFelix() {
+      if (state.answeredCurrent || state.felixLeft <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const wrongIndices = [0, 1, 2, 3].filter(
+        i => i !== q.correctShuffledIndex && !state.eliminatedIndices.includes(i)
+      );
+      if (wrongIndices.length < 2) return;
+
+      const toRemove = shuffle(wrongIndices).slice(0, 2);
+      state.eliminatedIndices.push(...toRemove);
+      state.felixLeft -= 1;
+      el('felixCount').textContent = state.felixLeft;
+      el('felixBtn').disabled = true;
+
+      const buttons = el('optionsContainer').querySelectorAll('button');
+      toRemove.forEach(idx => {
+        const b = buttons[idx];
+        if (b) {
+          b.disabled = true;
+          b.classList.add('opacity-25', 'line-through');
+        }
+      });
+      playTone('felix');
+    }
+
+    function handleAnswer(selectedIdx, isTimeout) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      stopTimer();
+      el('felixBtn').disabled = true;
+
+      const q = state.questions[state.currentIndex];
+      const isCorrect = selectedIdx === q.correctShuffledIndex;
+
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        playTone('correct');
+      } else {
+        state.streak = 0;
+        playTone('wrong');
+      }
+
+      el('qScoreText').textContent = `Очки: ${state.score}`;
+      el('qProgressBar').style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
+
+      const buttons = el('optionsContainer').querySelectorAll('button');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctShuffledIndex) {
+          btn.classList.remove('border-slate-700/90', 'bg-[#171c2e]');
+          btn.classList.add('border-emerald-400', 'bg-emerald-950/60', 'text-emerald-100');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.remove('border-slate-700/90', 'bg-[#171c2e]');
+          btn.classList.add('border-rose-500', 'bg-rose-950/60', 'text-rose-100');
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      const fb = el('feedbackBox');
+      const roastBanner = el('wrongRoastBanner');
+      fb.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-950/30', 'border-rose-500/40', 'bg-rose-950/30');
+      if (isCorrect) {
+        fb.classList.add('border-emerald-500/40', 'bg-emerald-950/30');
+        el('feedbackTitle').innerHTML = `<span class="text-emerald-300">✨ Верно! Десять очков вашему факультету!</span>`;
+        roastBanner.classList.add('hidden');
+      } else {
+        fb.classList.add('border-rose-500/40', 'bg-rose-950/30');
+        el('feedbackTitle').innerHTML = isTimeout
+          ? `<span class="text-rose-300">⌛ Время вышло!</span>`
+          : `<span class="text-rose-300">✖ Промах!</span>`;
+        roastBanner.textContent = `😬 ${getNextRoast()}`;
+        roastBanner.classList.remove('hidden');
+      }
+      el('feedbackText').textContent = q.explanation;
+
+      if (q.trap) {
+        el('bookTrapText').textContent = q.trap;
+        el('bookTrapTag').classList.remove('hidden');
+      } else {
+        el('bookTrapTag').classList.add('hidden');
+      }
+
+      state.answersLog.push({
+        question: q,
+        selectedText: selectedIdx >= 0 ? q.shuffledOptions[selectedIdx] : 'Время вышло',
+        correctText: q.shuffledOptions[q.correctShuffledIndex],
+        isCorrect
+      });
+
+      el('nextQuestionBtn').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // =========================================================
+    // 6. RESULTS SCREEN (Score-based Viewer Description)
+    // =========================================================
+    function getRank(pct) {
+      if (pct < 15) {
+        return {
+          title: 'Магл с завязанными глазами',
+          desc: 'Вы, скорее всего, не смотрели ни один фильм о Гарри Поттере и просто отвечали наугад. Срочно включайте первую часть и запасайтесь попкорном!'
+        };
+      }
+      if (pct < 35) {
+        return {
+          title: 'Случайный прохожий на Кингс-Кросс',
+          desc: 'Похоже, вы смотрели фильмы очень давно, вполглаза или вообще перепутали кино с книгами. Для квиза пока рановато — нужен плотный марафон всех 8 частей.'
+        };
+      }
+      if (pct < 55) {
+        return {
+          title: 'Студент на пересдаче С.О.В.',
+          desc: 'Основной сюжет вы помните, но в деталях и каверзных кино-ловушках пока плаваете. Пробегитесь по «Шпаргалке» и отмеченным ниже фильмам перед игрой!'
+        };
+      }
+      if (pct < 75) {
+        return {
+          title: 'Крепкий хорошист уровня «Выше ожидаемого»',
+          desc: 'Вы реально смотрели фильмы внимательно и не ведётесь на большинство книжных подвохов. Ещё чуть-чуть тренировки — и на квизе будете тащить всю команду.'
+        };
+      }
+      if (pct < 90) {
+        return {
+          title: 'Мракоборец Отдела тайн',
+          desc: 'Вы настоящий дотошный киноман! Замечаете мелочи на заднем плане, помните точные цвета, числа и реплики. На квизе по фильмам вам почти нет равных.'
+        };
+      }
+      return {
+        title: 'Абсолютный магистр киносаги',
+        desc: 'Вы знаете все 8 фильмов буквально покадрово! Даже самые злые составители квизов по Гарри Поттеру не смогут вас завалить.'
+      };
+    }
+
+    function showResults() {
+      stopTimer();
+      setView('results');
+
+      const total = state.questions.length;
+      const pct = total > 0 ? Math.round((state.score / total) * 100) : 0;
+      const houseObj = HOUSES.find(h => h.id === state.house) || HOUSES[0];
+
+      if (state.mode === 'marathon' && state.filmFilter === 'all') {
+        saveBestRecord(state.score, total, pct);
+      }
+
+      const badge = el('resultHouseBadge');
+      badge.className = `inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-semibold mb-4 ${houseObj.badgeClass}`;
+      badge.textContent = `${houseObj.emoji} Факультет: ${houseObj.name}`;
+
+      const rank = getRank(pct);
+      el('resultRankTitle').textContent = rank.title;
+      el('resultRankDesc').textContent = rank.desc;
+
+      el('resScoreBig').textContent = `${state.score}/${total}`;
+      el('resPercent').textContent = `${pct}%`;
+      el('resMaxStreak').textContent = state.maxStreak;
+
+      const hardLogs = state.answersLog.filter(a => a.question.difficulty === 'hard');
+      const ultraLogs = state.answersLog.filter(a => a.question.difficulty === 'ultra');
+      const hardOk = hardLogs.filter(a => a.isCorrect).length;
+      const ultraOk = ultraLogs.filter(a => a.isCorrect).length;
+
+      el('resHardStat').textContent = `${hardOk} / ${hardLogs.length}`;
+      el('resHardBar').style.width = `${hardLogs.length ? Math.round((hardOk / hardLogs.length) * 100) : 0}%`;
+
+      el('resUltraStat').textContent = `${ultraOk} / ${ultraLogs.length}`;
+      el('resUltraBar').style.width = `${ultraLogs.length ? Math.round((ultraOk / ultraLogs.length) * 100) : 0}%`;
+
+      const filmGrid = el('filmBreakdownGrid');
+      filmGrid.innerHTML = '';
+      Object.keys(FILM_LABELS).forEach(filmKey => {
+        const logs = state.answersLog.filter(a => a.question.film === filmKey);
+        if (!logs.length) return;
+        const ok = logs.filter(a => a.isCorrect).length;
+        const fPct = Math.round((ok / logs.length) * 100);
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-slate-950/60 border border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs';
+        card.innerHTML = `
+          <span class="text-slate-300 truncate">${FILM_LABELS[filmKey]}</span>
+          <span class="font-semibold shrink-0 ${fPct === 100 ? 'text-emerald-300' : fPct >= 50 ? 'text-amber-300' : 'text-rose-300'}">${ok}/${logs.length}</span>
+        `;
+        filmGrid.appendChild(card);
+      });
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const list = el('reviewList');
+      list.innerHTML = '';
+      const items = state.reviewFilter === 'wrong'
+        ? state.answersLog.filter(a => !a.isCorrect)
+        : state.answersLog;
+
+      if (!items.length) {
+        list.innerHTML = `<div class="text-sm text-emerald-300 py-4 text-center">✨ Ошибок нет — идеальный результат!</div>`;
+        return;
+      }
+
+      items.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = `rounded-xl p-4 border text-sm ${
+          item.isCorrect ? 'border-emerald-500/30 bg-emerald-950/15' : 'border-rose-500/35 bg-rose-950/20'
+        }`;
+        div.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs">
+            <span class="text-amber-300/80">${FILM_LABELS[item.question.film]}</span>
+            <span class="${item.isCorrect ? 'text-emerald-300' : 'text-rose-300'} font-semibold">
+              ${item.isCorrect ? '✓ Верно' : '✗ Ошибка'}
+            </span>
+          </div>
+          <div class="font-medium text-amber-50 mb-2">${i + 1}. ${item.question.question}</div>
+          ${!item.isCorrect ? `<div class="text-xs text-rose-300 mb-1">Ваш ответ: ${item.selectedText}</div>` : ''}
+          <div class="text-xs text-emerald-300 font-medium mb-2">Правильный ответ: ${item.correctText}</div>
+          <div class="text-xs text-slate-300 leading-relaxed">${item.question.explanation}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    // =========================================================
+    // 7. STUDY ARCHIVE
+    // =========================================================
+    function renderArchive() {
+      const search = el('archiveSearch').value.trim().toLowerCase();
+      const film = el('archiveFilmFilter').value;
+      const diff = el('archiveDiffFilter').value;
+
+      const filtered = QUESTIONS.filter(q => {
+        if (film !== 'all' && q.film !== film) return false;
+        if (diff !== 'all' && q.difficulty !== diff) return false;
+        if (search) {
+          const hay = `${q.question} ${q.options[q.correct]} ${q.explanation} ${q.trap || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      const list = el('archiveList');
+      list.innerHTML = '';
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-sm text-slate-400 text-center py-8">Ничего не найдено по вашему фильтру.</div>`;
+        return;
+      }
+
+      filtered.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-slate-950/65 border border-slate-800 p-4';
+        const diffTag = q.difficulty === 'ultra'
+          ? '<span class="text-[11px] px-2 py-0.5 rounded bg-rose-950/80 border border-rose-500/40 text-rose-200">💀 Ультрасложный</span>'
+          : '<span class="text-[11px] px-2 py-0.5 rounded bg-amber-950/80 border border-amber-500/40 text-amber-200">⚡ Сложный</span>';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs text-indigo-300">${FILM_LABELS[q.film]}</span>
+            ${diffTag}
+          </div>
+          <div class="text-sm sm:text-base font-medium text-amber-50 mb-3">${q.question}</div>
+          <button type="button" class="toggle-ans-btn text-xs text-amber-300 hover:text-amber-200 underline mb-2">
+            ${state.archiveShowAll ? 'Скрыть ответ' : 'Показать ответ'}
+          </button>
+          <div class="ans-body ${state.archiveShowAll ? '' : 'hidden'} mt-2 pt-2.5 border-t border-slate-800/90 space-y-1.5 text-xs sm:text-sm">
+            <div class="text-emerald-300 font-semibold">Ответ: ${q.options[q.correct]}</div>
+            <div class="text-slate-300 leading-relaxed">${q.explanation}</div>
+            ${q.trap ? `<div class="text-amber-200/85">🎬 ${q.trap}</div>` : ''}
+          </div>
+        `;
+
+        const btn = card.querySelector('.toggle-ans-btn');
+        const body = card.querySelector('.ans-body');
+        btn.addEventListener('click', () => {
+          const isHidden = body.classList.toggle('hidden');
+          btn.textContent = isHidden ? 'Показать ответ' : 'Скрыть ответ';
+        });
+
+        list.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 8. STARFIELD BACKGROUND
+    // =========================================================
+    function initStars() {
+      const canvas = el('starCanvas');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 18000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 0.6 + 0.2,
+          speed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+          const alpha = s.a * (0.55 + 0.45 * Math.sin(t * s.speed * 0.06 + s.phase));
+          ctx.fillStyle = `rgba(245, 215, 127, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(draw);
+    }
+
+    // =========================================================
+    // 9. EVENT WIRING & INIT
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initStars();
+      renderStartControls();
+      renderArchive();
+
+      el('navQuizBtn').addEventListener('click', () => {
+        stopTimer();
+        setView('start');
+      });
+
+      el('navArchiveBtn').addEventListener('click', () => {
+        stopTimer();
+        setView('archive');
+        renderArchive();
+      });
+
+      el('muteBtn').addEventListener('click', () => {
+        state.muted = !state.muted;
+        el('muteIcon').textContent = state.muted ? '🔇' : '🔊';
+      });
+
+      el('filmFilterSelect').addEventListener('change', (e) => {
+        state.filmFilter = e.target.value;
+      });
+
+      el('timerToggleBtn').addEventListener('click', () => {
+        state.timerEnabled = !state.timerEnabled;
+        el('timerToggleLabel').textContent = state.timerEnabled ? '30 сек на вопрос (как на квизе)' : 'Без таймера (режим учёбы)';
+        el('timerBadge').textContent = state.timerEnabled ? 'ВКЛ' : 'ВЫКЛ';
+        el('timerBadge').className = state.timerEnabled
+          ? 'text-xs px-2 py-0.5 rounded bg-amber-500/25 text-amber-200'
+          : 'text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300';
+      });
+
+      el('startQuizBtn').addEventListener('click', startQuiz);
+      el('felixBtn').addEventListener('click', useFelix);
+      el('nextQuestionBtn').addEventListener('click', nextQuestion);
+      el('quitQuizBtn').addEventListener('click', () => {
+        stopTimer();
+        setView('start');
+      });
+
+      el('retryQuizBtn').addEventListener('click', startQuiz);
+      el('backToMenuBtn').addEventListener('click', () => setView('start'));
+
+      el('filterAllReviewBtn').addEventListener('click', () => {
+        state.reviewFilter = 'all';
+        el('filterAllReviewBtn').className = 'px-3 py-1 rounded-lg text-xs font-medium bg-amber-500/20 border border-amber-400/50 text-amber-200';
+        el('filterWrongReviewBtn').className = 'px-3 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700 text-slate-300 hover:border-rose-400/40';
+        renderReviewList();
+      });
+
+      el('filterWrongReviewBtn').addEventListener('click', () => {
+        state.reviewFilter = 'wrong';
+        el('filterWrongReviewBtn').className = 'px-3 py-1 rounded-lg text-xs font-medium bg-rose-500/20 border border-rose-400/50 text-rose-200';
+        el('filterAllReviewBtn').className = 'px-3 py-1 rounded-lg text-xs font-medium bg-slate-900 border border-slate-700 text-slate-300 hover:border-amber-400/40';
+        renderReviewList();
+      });
+
+      el('clearRecordBtn').addEventListener('click', () => {
+        try { localStorage.removeItem('hp_movie_quiz_best'); } catch (e) {}
+        loadBestRecord();
+      });
+
+      el('archiveSearch').addEventListener('input', renderArchive);
+      el('archiveFilmFilter').addEventListener('change', renderArchive);
+      el('archiveDiffFilter').addEventListener('change', renderArchive);
+      el('toggleAllAnswersBtn').addEventListener('click', () => {
+        state.archiveShowAll = !state.archiveShowAll;
+        el('toggleAllAnswersBtn').textContent = state.archiveShowAll ? 'Скрыть все ответы' : 'Показать все ответы';
+        renderArchive();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'quiz') return;
+        if (!state.answeredCurrent && ['1', '2', '3', '4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (!state.eliminatedIndices.includes(idx)) {
+            handleAnswer(idx, false);
+          }
+        } else if (state.answeredCurrent && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
