@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Т.Р.И.Т.О.Н. по Киносаге «Гарри Поттер» — Мега-тест для дотошных фанатов</title>
+  <title>Легкий тест для фанатов Гарри Поттера</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -113,7 +113,7 @@
           <h1 class="font-wizarding text-lg sm:text-xl font-bold tracking-wider shimmer-text leading-tight">
             КИНО-Т.Р.И.Т.О.Н.
           </h1>
-          <p class="text-xs text-amber-200/65">Только 8 фильмов • Без книжных подсказок</p>
+          <p class="text-xs text-amber-200/65">Только 8 фильмов</p>
         </div>
       </div>
 
@@ -122,7 +122,7 @@
           Тест
         </button>
         <button id="navArchiveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-700 bg-slate-900/70 text-slate-300 hover:border-amber-500/40 hover:text-amber-200 transition">
-          Шпаргалка (34 факта)
+          Подсказки (для лохов)
         </button>
         <button id="muteBtn" type="button" title="Звук заклинаний" class="p-1.5 rounded-lg border border-slate-700 bg-slate-900/70 text-amber-300/80 hover:border-amber-500/40 hover:text-amber-200 transition" aria-label="Переключить звук">
           <span id="muteIcon" class="text-sm leading-none">🔊</span>
@@ -135,14 +135,14 @@
       <div class="rounded-2xl bg-[#121624]/95 ornate-border p-6 sm:p-8">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/60 border border-rose-500/30 text-rose-200 text-xs font-medium mb-4">
           <span>⚡</span>
-          <span>Уровень: для дотошных фанатов и подготовки к квизу</span>
+          <span>Уровень: легчайший</span>
         </div>
 
         <h2 class="font-wizarding text-2xl sm:text-3xl font-bold text-amber-100 leading-snug mb-3">
           Насколько внимательно вы смотрели все 8 фильмов о Гарри Поттере?
         </h2>
         <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-          Здесь нет вопросов вроде «как зовут сову Гарри». Вас ждут <strong class="text-amber-200">34 реальных и проверенных вопроса</strong> строго по <strong class="text-amber-200">киноверсии</strong>: детали реквизита, точные числа, пасхалки на заднем плане, импровизации актёров и ловушки, где фильм расходится с книгой.
+          Здесь нет вопросов вроде «Что почувствовал Волан-де-Морт, когда сжёг Гарри Поттера? ». Вас ждут <strong class="text-amber-200">34 реальных и проверенных вопроса</strong> строго по <strong class="text-amber-200">киноверсии</strong>: детали реквизита, точные числа, пасхалки на заднем плане, импровизации актёров и ловушки, где фильм расходится с книгой.
         </p>
 
         <!-- House Selector -->
@@ -187,7 +187,7 @@
 
           <div class="flex flex-col justify-between">
             <span class="block text-xs font-medium text-slate-300 mb-1.5">
-              Таймер как на паб-квизе
+              Таймер как на квизе
             </span>
             <button id="timerToggleBtn" type="button" class="flex items-center justify-between w-full rounded-lg bg-[#181d2f] border border-amber-500/30 px-3 py-2 text-sm text-amber-100 hover:border-amber-400 transition">
               <span id="timerToggleLabel">Без таймера (режим учёбы)</span>
@@ -313,7 +313,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto mb-6 text-left">
           <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-3.5">
             <div class="flex justify-between text-xs text-slate-300 mb-1.5">
-              <span>Уровень «Сложный»</span>
+              <span>Уровень «Легчайший(для тех, кто не смотрел Гарри Поттера)»</span>
               <span id="resHardStat" class="font-semibold text-amber-200">0 / 0</span>
             </div>
             <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -322,7 +322,7 @@
           </div>
           <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-3.5">
             <div class="flex justify-between text-xs text-slate-300 mb-1.5">
-              <span>Уровень «Ультрасложный»</span>
+              <span>Уровень «Легкий»</span>
               <span id="resUltraStat" class="font-semibold text-rose-300">0 / 0</span>
             </div>
             <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -399,8 +399,8 @@
           </select>
           <select id="archiveDiffFilter" class="rounded-lg bg-[#181d2f] border border-slate-700 text-sm text-amber-100 px-3 py-2 focus:outline-none focus:border-amber-400">
             <option value="all">Любая сложность</option>
-            <option value="hard">Только Сложные</option>
-            <option value="ultra">Только Ультрасложные</option>
+            <option value="hard">Только Легчайшие</option>
+            <option value="ultra">Только Легкие</option>
           </select>
         </div>
 
